@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact - C o s B o S</title>
+    <meta name="description" content="코스보스 웨딩필름 - 연락처">
+    <link rel="stylesheet" href="../styles.css?v=20261211f">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1183820826758072');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1183820826758072&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      // EmailJS 초기화 (공개키)
+      emailjs.init("tyrkyYFc7DLrGOkWD");
+    </script>
+    <style>
+        .contact-wrapper{max-width:640px;margin:0 auto;padding:40px 20px 60px;text-align:center;font-family:'Cormorant',serif;}
+        .contact-note{font-family:'Cormorant',serif;font-size:15px;color:#6b7280;line-height:1.8;max-width:600px;margin:0 auto 60px;}
+        .contact-note.numeric-content{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;}
+        .contact-note.promo-text, .contact-note.promo-text b, .contact-note.promo-text span{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;color:red;}
+        @media (min-width: 1024px) {
+            .contact-note {
+                font-size:15px;
+                line-height:1.8;
+            }
+        }
+        .contact-note small{font-size:14px;color:#9ca3af;font-family:'Noto Sans KR',sans-serif;}
+        .contact-features{max-width:600px;margin:-40px auto 60px;text-align:center;border:1.2px solid #6b5444;padding:36px 20px;box-sizing:border-box;}
+        .contact-feature{margin-bottom:28px;}
+        .contact-feature:last-child{margin-bottom:0;}
+        .contact-feature-title{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:15px;line-height:1.7;color:#6b5444;margin:0 0 8px;}
+        .contact-sample{width:min(100%,280px);margin:0 auto;aspect-ratio:16/9;}
+        .contact-sample iframe{width:100%;height:100%;border:0;display:block;}
+        .contact-form-2026 label{display:block;text-align:left;font-size:15px;margin-bottom:8px;color:#374151;}
+        .contact-form-2026 input{width:100%;border:1px solid #e5e7eb;border-radius:4px;padding:12px 14px;font-size:15px;box-sizing:border-box;margin-bottom:32px;font-family:'Cormorant',serif;}
+        .contact-form-2026 .product-display{display:block;width:100%;border:1px solid #e5e7eb;border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.5;box-sizing:border-box;margin-bottom:32px;font-family:'Cormorant',serif;background-color:white;color:#333;resize:none;overflow:hidden;white-space:pre-wrap;word-break:keep-all;}
+        .phone-group{display:flex;justify-content:space-between;gap:12px;margin-bottom:32px;}
+        .phone-group input{flex:1;min-width:0;text-align:center;font-family:'Cormorant',serif;margin-bottom:0;}
+        .submit-btn-main{background:#6b5444;color:#fff;border:none;border-radius:2px;font-family:'Cormorant',serif;font-size:16px;letter-spacing:0.08em;padding:12px 48px;cursor:pointer;transition:opacity .3s;}
+        .submit-btn-main:hover{opacity:.85;}
+        .divider-line{margin:100px 0 60px;height:1px;background:#e5e7eb;border:0;}
+        .footer-icons{display:flex;justify-content:center;gap:24px;margin-bottom:24px;}
+        .footer-icons img{width:24px;height:24px;}
+        .company-info p{margin:4px 0;color:#6b7280;font-size:14px;line-height:1.6;font-family:'Cormorant','Noto Serif KR',serif;}
+        .company-info strong{color:#374151;}
+        /* Loading State */
+        body:not(.loaded) {
+            overflow: hidden;
+        }
+        body:not(.loaded) .content-section {
+            opacity: 0;
+        }
+    </style>
+    <style>
+      /* SweetAlert2 custom styles */
+      .swal-popup{font-family:'Noto Sans KR',sans-serif;border-radius:6px;padding:40px 20px;word-break:keep-all;font-variant-numeric:lining-nums;}
+      .swal-popup .swal2-html-container{word-break:keep-all;overflow-wrap:break-word;}
+      .swal-confirm{background:#6b5444 !important;border:0 !important;border-radius:2px !important;font-family:'Cormorant',serif;font-size:16px;letter-spacing:0.08em;padding:8px 32px !important;}
+      .swal-cancel{background:#e5e7eb !important;color:#374151 !important;border:0 !important;border-radius:2px !important;font-family:'Cormorant',serif;font-size:16px;letter-spacing:0.08em;padding:8px 32px !important;}
+    </style>
+    <!-- AI Chatbot -->
+    <link rel="stylesheet" href="chatbot.css?v=20261211">
+</head>
+<body class="loaded">
+    <header>
+        <div class="mobile-header">
+            <button class="menu-toggle" id="menuToggle">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <div class="logo">
+                <h1 onclick="window.location.href='../index.html'">C o s B o S</h1>
+            </div>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Mobile Navigation Sheet -->
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#films">Films</a>
+            <a href="../product/index.html">Price</a>
+            <a href="../contact/index.html">Contact</a>
+            <a href="../reservation/index.html">Reservation</a>
+            <a href="../qna/index.html">Q&amp;A</a>
+            <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+            <a href="../free/index.html">Free</a>
+        </nav>
+
+        <!-- Mobile Horizontal Navigation -->
+        <div class="mobile-horizontal-nav">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#films">Films</a>
+            <a href="../product/index.html">Price</a>
+            <a href="../contact/index.html">Contact</a>
+            <a href="../reservation/index.html">Reservation</a>
+            <a href="../qna/index.html">Q&amp;A</a>
+            <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+            <a href="../free/index.html">Free</a>
+        </div>
+
+        <!-- Desktop Header -->
+        <div class="desktop-header">
+            <div class="desktop-logo">
+                <h1 onclick="window.location.href='../index.html'">C o s B o S</h1>
+            </div>
+            <nav class="desktop-nav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#films">Films</a>
+                <a href="../product/index.html">Price</a>
+                <a href="../contact/index.html">Contact</a>
+                <a href="../reservation/index.html">Reservation</a>
+                <a href="../qna/index.html">Q&amp;A</a>
+                <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+                <a href="../free/index.html">Free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-wrapper">
+            <p class="contact-note" style="color: #16a34a;">아래 양식에 맞게 작성해 주시면<br>예약 가능 여부를 문자로 안내해 드립니다.<br><span style="color: #000000;">
+                
+            <span style="color: black;"></br> 순간을 영원히 기록하고 싶다는 바람, </br> 그 바람으로부터 영상을 시작했습니다. </br> </br> "50년이 지나도 아름답게 기억될 시네마틱 영상" </br> 이것이 코스보스 웨딩필름의 지향점입니다. </span></p>
+            <div class="contact-features">
+                <div class="contact-feature">
+                    <p class="contact-feature-title">시그니쳐 단일 상품 구성 1️⃣<br>[ 1인 5캠 4K ]<br>다양한 화각으로 끊김없이 생생하게</p>
+                    <div class="contact-sample">
+                        <iframe src="https://www.youtube.com/embed/uEiAILOus4g?autoplay=1&mute=1&loop=1&playlist=uEiAILOus4g&controls=0&rel=0&modestbranding=1&playsinline=1" title="시그니쳐 단일 상품 구성 1️⃣ 1인 5캠 4K" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="contact-feature">
+                    <p class="contact-feature-title">시그니쳐 단일 상품 구성 2️⃣<br>[ 부모님 고정 2캠 ]<br>전문가용 카메라로 감동적인 순간을 선명하게</p>
+                    <div class="contact-sample">
+                        <iframe src="https://www.youtube.com/embed/B8YGHoYQ7nI?autoplay=1&mute=1&loop=1&playlist=B8YGHoYQ7nI&controls=0&rel=0&modestbranding=1&playsinline=1" title="시그니쳐 단일 상품 구성 2️⃣ 부모님 고정 2캠" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="contact-feature">
+                    <p class="contact-feature-title">시그니쳐 단일 상품 구성 3️⃣<br>[ 포토테이블 덕담캠 ]<br>인터뷰와 더불어 하객분들의 덕담을 풍부하게</p>
+                    <div class="contact-sample">
+                        <iframe src="https://www.youtube.com/embed/__UIqq3J0uw?autoplay=1&mute=1&loop=1&playlist=__UIqq3J0uw&controls=0&rel=0&modestbranding=1&playsinline=1" title="시그니쳐 단일 상품 구성 3️⃣ 포토테이블 덕담캠" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+           
+            <p class="contact-note">후기: <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Instagram</a>의 하이라이트</p>
+            <form class="contact-form-2026" id="contactForm">
+                <label>예식날짜</label>
+                <input type="date" name="date" min="2024-01-01" max="2030-12-31" required>
+                <label>예식시간</label>
+                <input type="time" name="time" required>
+                <label>예식장소</label>
+                <input type="text" name="venue" placeholder="예식장명을 입력해주세요" required>
+                <label>연락처</label>
+                <div class="phone-group">
+                    <input type="tel" maxlength="3" value="010" required>
+                    <input type="tel" maxlength="4" required>
+                    <input type="tel" maxlength="4" required>
+                </div>
+                <label>예약자 성함</label>
+                <input type="text" name="name" placeholder="예약자 성함을 입력해주세요" required>
+                <label>상품</label>
+                <textarea class="product-display" readonly tabindex="-1" aria-readonly="true" rows="1"></textarea>
+                <button type="submit" class="submit-btn-main" onclick="fbq('track', 'Lead');">제출</button>
+            </form>
+            <hr class="divider-line">
+            <div class="footer-icons">
+                <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank"><img src="../insta_logo.png" alt="Instagram"></a>
+                <a href="https://pf.kakao.com/_xjAvfn/chat" target="_blank"><img src="../kakao_logo.png" alt="KakaoTalk"></a>
+                <a href="https://www.youtube.com/@cosbos.weddingfilm" target="_blank" onclick="fbq('track', 'ViewContent');"><img src="../youtube_logo.png" alt="YouTube"></a>
+            </div>
+            <div class="company-info numeric-content">
+                <p><strong>Company. CosBoS WEDDING FILM</strong></p>
+                <p>E-mail: cosbos.wedding.film@gmail.com</p>
+            </div>
+            <p style="margin-top:40px;font-size:13px;color:#9ca3af;" class="numeric-content">Copyright © CosBoS WEDDING FILM All Rights Reserved.</p>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="채팅 열기">
+      <svg class="chat-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/><circle cx="8" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/></svg>
+      <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chatbot-header">
+        <span>CosBoS 상담</span>
+        <button id="chatbotClose" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0 4px;line-height:1;">&times;</button>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages">
+        <div class="chat-message bot">안녕하세요! 코스보스 웨딩필름입니다 ✧ 궁금하신 점이 있으시면 편하게 물어보세요.</div>
+      </div>
+      <div class="chatbot-input-area">
+        <textarea class="chatbot-input" id="chatbotInput" placeholder="메시지를 입력하세요..." rows="1"></textarea>
+        <button class="chatbot-send" id="chatbotSend">전송</button>
+      </div>
+    </div>
+
+    <script src="../scripts.js?v=20241008"></script>
+    <script src="chatbot.js?v=20261211b"></script>
+    <script src="booking.js?v=20261211c"></script>
+    <script src="venue.js?v=20261211b"></script>
+    <script>
+      const PRICE = 770000;
+
+      function formatPrice(price) {
+        return price.toLocaleString('ko-KR');
+      }
+
+      function fitProductDisplay(el) {
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const productDisplay = document.querySelector('.product-display');
+        if (productDisplay) {
+          productDisplay.value = `단일 상품 (1인 5캠 / 부모님 고정 2캠 / 포토테이블 덕담캠) - ${formatPrice(PRICE)}원 (구성: 'Price' 메뉴)`;
+          fitProductDisplay(productDisplay);
+          window.addEventListener('resize', function() {
+            fitProductDisplay(productDisplay);
+          });
+        }
+      });
+
+      // 접수 후 안내 창. available=true면 일정이 비어 있음을 확인한 경우입니다.
+      function showReceived(data, available) {
+        const headline = available
+          ? '[접수 완료]<br>해당 시간대는 일정이 비어 있어<br>촬영이 가능합니다.'
+          : '[접수 완료] 주말에 연락드리겠습니다.';
+        const guide = available
+          ? `아래 계약서 작성 후 계약금 12만 원을 입금하시면 예약이 확정됩니다.<br>
+                    같은 시간대는 계약서를 먼저 작성하신 분께 우선권이 있습니다.<br>
+                    궁금한 점은 아래 AI 상담에 물어보세요.`
+          : `계약서 작성 시 (계약금 X) 당일 연락드립니다.<br>
+                    기다리실 동안 아래 AI 상담에 물어보세요.`;
+        Swal.fire({
+          html:`
+                <div style="position:relative;text-align:center;">
+                  <button id="swalCloseX" style="position:absolute;top:-15px;right:-5px;background:none;border:none;font-size:24px;color:#9ca3af;cursor:pointer;padding:4px;outline:none;">&times;</button>
+                  <p style="font-size:16px;margin-bottom:16px;">${headline}</p>
+                  <p style="font-size:13px;color: #16a34a;margin-bottom:20px;">
+                    ${guide}
+                  </p>
+                  <a id="swalContractLink" target="_blank" style="display:block;background:#374151;color:#fff;border:none;border-radius:2px;padding:12px 24px;text-decoration:none;width:100%;box-sizing:border-box;margin-bottom:10px;font-size:14px;">
+                    📋 계약서 작성
+                  </a>
+                  <p style="font-size:14px;font-weight:600;color:#6b5444;background:#f5efe8;border:1px solid #d9c9b8;border-radius:2px;padding:10px 12px;margin:14px 0 10px;line-height:1.6;word-break:keep-all;">
+                    AI 상담은 메뉴의 <a href="../qna/index.html" target="_blank" style="color:#6b5444;text-decoration:underline;">Q&amp;A</a>와 계약서만을 기반으로 답변드리니 안심하고 물어보세요.
+                  </p>
+                  <button id="swalAiBtn" style="background:#6b5444;color:#fff;border:none;border-radius:2px;padding:14px 24px;cursor:pointer;width:100%;">
+                    <span style="font-size:15px;display:block;">☺️ AI 상담</span>
+                    <span style="font-size:11px;color:rgba(255,255,255,0.8);display:block;margin-top:4px;">(기다림 없이<br>바로 답변드립니다)</span>
+                  </button>
+                </div>
+              `,
+          showConfirmButton: false,
+          showCancelButton: false,
+          showCloseButton: false,
+          width:420,
+          customClass:{
+            popup:'swal-popup'
+          },
+          didOpen: () => {
+            // 문의 때 받은 내용을 계약서에 미리 채워 줍니다.
+            document.getElementById('swalContractLink').href = contractLink(data);
+            document.getElementById('swalAiBtn').addEventListener('click', () => {
+              Swal.close();
+              if (window.startAiConsult) window.startAiConsult();
+            });
+            document.getElementById('swalCloseX').addEventListener('click', () => {
+              Swal.close();
+            });
+          }
+        });
+      }
+
+      // 이미 일정이 있는 시간대 안내 (접수는 보내지 않습니다)
+      function showUnavailable() {
+        Swal.fire({
+          html:`
+                <div style="text-align:center;">
+                  <p style="font-size:16px;margin-bottom:16px;">해당 시간대는 이미 예약이 있어<br>촬영이 어렵습니다.</p>
+                  <p style="font-size:13px;color:#6b7280;margin-bottom:0;">
+                    찾아주셔서 감사합니다.<br>다른 날짜나 시간이라면 다시 문의해 주세요.
+                  </p>
+                </div>
+              `,
+          confirmButtonText: '확인',
+          width:420,
+          customClass:{
+            popup:'swal-popup',
+            confirmButton:'swal-confirm'
+          }
+        });
+      }
+
+      // 메일 제목 앞에 붙일 표시. EmailJS 템플릿 제목에 {{subject_tag}}를 넣으면 보입니다.
+      const SUBJECT_TAGS = {
+        '가능': '[일정 가능]',
+        '불가': '[일정 겹침]',
+        '확인 필요': '[일정 미확인]'
+      };
+
+      // 폼 제출: 일정 확인 → EmailJS 전송 (겹쳐도 메일은 옴, 고객 안내만 다름)
+      let submitting = false;
+      document.getElementById('contactForm').addEventListener('submit',async function(e){
+        e.preventDefault();
+        if (submitting) return;
+        submitting = true;
+        const form = this;
+        const submitBtn = form.querySelector('.submit-btn-main');
+        submitBtn.disabled = true;
+        const phoneInputs=form.querySelectorAll('.phone-group input');
+        const phone=`${phoneInputs[0].value}-${phoneInputs[1].value}-${phoneInputs[2].value}`;
+        const price = formatPrice(PRICE);
+        // 카카오 장소 검색으로 고른 예식장 (검색을 못 쓰는 경우에는 적은 그대로)
+        const venue = window.venueInfo ? window.venueInfo() : { name: form.venue.value, label: form.venue.value, address: '', x: '', y: '', url: '' };
+        const params={
+          date:form.date.value,
+          time:form.time.value,
+          venue:venue.label,
+          venue_address:venue.address,
+          venue_x:venue.x,
+          venue_y:venue.y,
+          venue_url:venue.url,
+          contact:phone,
+          name:form.name.value,
+          price:price,
+          // 메일 제목·본문에서 쓸 일정 확인 결과. 제출할 때 채웁니다.
+          status:'',
+          subject_tag:''
+        };
+        const data = {
+          name: form.name.value,
+          date: form.date.value,
+          time: form.time.value,
+          venue: venue.name,
+          venueAddress: venue.address,
+          venueX: venue.x,
+          venueY: venue.y,
+          contact: phone,
+          product: price
+        };
+
+        try {
+          // 시트 기준 예약 가능 여부. 확인이 안 되면 예전처럼 그냥 접수합니다.
+          const { status, logged } = await checkAvailability(data);
+          // 문의기록 시트에 남았으면 메일은 보내지 않음. 못 남았을 때만 예전처럼 메일로 접수.
+          const sendMail = () => (logged ? Promise.resolve() : emailjs.send('cosbos250720','template_cxupggi',params));
+          params.status = status;
+          params.subject_tag = SUBJECT_TAGS[status] || '';
+
+          if (status === '불가') {
+            // 겹쳐도 연락처는 남습니다(시트, 실패 시 메일). 둘 다 실패하면 아래 catch에서 '전송 오류, 다시 시도' 창을 띄웁니다.
+            await sendMail();
+            showUnavailable();
+            form.reset();
+            return;
+          }
+
+          // 폼 데이터 저장 (챗봇에서 사용, 일정 확인 결과도 같이)
+          window.customerData = Object.assign({}, data, { availability: status });
+
+          await sendMail();
+          showReceived(data, status === '가능');
+          form.reset();
+        } catch (err) {
+          console.error(err);
+          alert('전송 오류가 발생했습니다. 다시 시도해주세요.');
+        } finally {
+          submitting = false;
+          submitBtn.disabled = false;
+        }
+      });
+
+      // 자동 문자의 [AI상담사] 주소(/contact/?ai=1)로 들어오면 문의를 다시 넣지 않고 AI 상담 창을 바로 엽니다.
+      window.addEventListener('load', function() {
+        if (new URLSearchParams(location.search).get('ai') === '1' && window.startAiConsult) {
+          window.aiFromSms = true;   // 일정 가능 문자를 받고 온 고객임을 AI에게 알림
+          window.startAiConsult();
+        }
+      });
+    </script>
+</body>
+</html>
