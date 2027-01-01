@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Free - C o s B o S</title>
+    <meta name="description" content="코스보스 웨딩필름 - 무료 촬영 신청">
+    <link rel="stylesheet" href="../styles.css?v=20261211f">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- 이 페이지에는 광고 추적(Meta 픽셀)을 넣지 않습니다. 무료 촬영은 마케팅에 쓰지 않습니다. -->
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      // EmailJS 초기화 (공개키)
+      emailjs.init("tyrkyYFc7DLrGOkWD");
+    </script>
+    <style>
+        .free-wrapper{max-width:640px;margin:0 auto;padding:40px 20px 60px;text-align:center;font-family:'Cormorant','Noto Serif KR',serif;word-break:keep-all;font-variant-numeric:lining-nums;}
+        .free-title{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:600;line-height:1.45;letter-spacing:0;color:#2b2622;margin:0 0 14px;}
+        .free-sub{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:500;line-height:1.6;color:#6b5444;margin:0 0 32px;}
+        .free-sub small{display:block;font-size:14px;font-weight:600;margin-top:4px;}
+        .free-lead{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:500;line-height:1.9;color:#6b5444;margin:0 0 36px;}
+        .free-m-br{display:none;}
+        @media (max-width: 480px) { .free-m-br{display:inline;} }
+        .free-rules{max-width:600px;margin:0 auto 48px;padding:26px 22px;background:#f1ebe4;border-radius:12px;text-align:left;box-sizing:border-box;}
+        .free-rules h2{font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;line-height:1.5;letter-spacing:0;color:#6b5444;margin:0 0 14px;}
+        .free-rules p{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.75;color:#3a332e;margin:0;}
+        .free-rules p strong{font-weight:700;color:#2b2622;}
+        .free-rules .free-rules-note{margin-top:14px;padding-left:1.2em;text-indent:-1.2em;font-size:13.5px;line-height:1.7;color:#6e645c;}
+        .free-mode{display:flex;max-width:600px;margin:0 auto 32px;border:1px solid #6b5444;border-radius:4px;overflow:hidden;}
+        .free-mode button{flex:1;background:#fff;color:#6b5444;border:0;padding:12px 0;font-family:'Noto Sans KR',sans-serif;font-size:15px;cursor:pointer;transition:background .2s,color .2s;}
+        .free-mode button.active{background:#6b5444;color:#fff;}
+        .free-form label{display:block;text-align:left;font-size:15px;margin-bottom:8px;color:#374151;}
+        .free-form input{width:100%;border:1px solid #e5e7eb;border-radius:4px;padding:12px 14px;font-size:15px;box-sizing:border-box;margin-bottom:32px;font-family:'Cormorant','Noto Serif KR',serif;background:#fff;color:#333;}
+        .free-form input[type="date"],.free-form input[type="time"]{-webkit-appearance:none;appearance:none;min-height:46px;text-align:left;}
+        .free-form .phone-group{display:flex;justify-content:space-between;gap:12px;margin-bottom:32px;}
+        .free-form .phone-group input{flex:1;min-width:0;text-align:center;margin-bottom:0;}
+        .free-form .only-apply.hidden{display:none;}
+        .free-doc{max-width:600px;margin:0 auto 32px;text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;line-height:1.8;color:#6b7280;}
+        .free-doc strong{color:#374151;font-weight:500;}
+        .free-form .free-agree{display:flex;align-items:flex-start;gap:10px;max-width:600px;margin:-12px auto 32px;text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.7;color:#374151;cursor:pointer;}
+        .free-form .free-agree input{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:#6b5444;}
+        .submit-btn-main{background:#6b5444;color:#fff;border:none;border-radius:2px;font-family:'Cormorant','Noto Serif KR',serif;font-size:16px;letter-spacing:0.08em;padding:12px 48px;cursor:pointer;transition:opacity .3s;}
+        .submit-btn-main:hover{opacity:.85;}
+        .submit-btn-main:disabled{opacity:.5;cursor:default;}
+        .divider-line{margin:100px 0 60px;height:1px;background:#e5e7eb;border:0;}
+        .footer-icons{display:flex;justify-content:center;gap:24px;margin-bottom:24px;}
+        .footer-icons img{width:24px;height:24px;}
+        .company-info p{margin:4px 0;color:#6b7280;font-size:14px;line-height:1.6;font-family:'Cormorant','Noto Serif KR',serif;}
+        .company-info strong{color:#374151;}
+        .swal-popup{font-family:'Noto Sans KR',sans-serif;border-radius:6px;padding:40px 20px;word-break:keep-all;font-variant-numeric:lining-nums;}
+        .swal-popup .swal2-html-container{word-break:keep-all;overflow-wrap:break-word;}
+        @media (min-width: 1024px) {
+            .free-title{font-size:30px;}
+            .free-sub{font-size:19px;}
+            .free-lead{font-size:16px;}
+        }
+    </style>
+</head>
+<body class="loaded">
+    <header>
+        <div class="mobile-header">
+            <button class="menu-toggle" id="menuToggle">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <div class="logo">
+                <h1 onclick="window.location.href='../index.html'">C o s B o S</h1>
+            </div>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Mobile Navigation Sheet -->
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#films">Films</a>
+            <a href="../product/index.html">Price</a>
+            <a href="../contact/index.html">Contact</a>
+            <a href="../reservation/index.html">Reservation</a>
+            <a href="../qna/index.html">Q&amp;A</a>
+            <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+            <a href="../free/index.html">Free</a>
+        </nav>
+
+        <!-- Mobile Horizontal Navigation -->
+        <div class="mobile-horizontal-nav">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#films">Films</a>
+            <a href="../product/index.html">Price</a>
+            <a href="../contact/index.html">Contact</a>
+            <a href="../reservation/index.html">Reservation</a>
+            <a href="../qna/index.html">Q&amp;A</a>
+            <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+            <a href="../free/index.html">Free</a>
+        </div>
+
+        <!-- Desktop Header -->
+        <div class="desktop-header">
+            <div class="desktop-logo">
+                <h1 onclick="window.location.href='../index.html'">C o s B o S</h1>
+            </div>
+            <nav class="desktop-nav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#films">Films</a>
+                <a href="../product/index.html">Price</a>
+                <a href="../contact/index.html">Contact</a>
+                <a href="../reservation/index.html">Reservation</a>
+                <a href="../qna/index.html">Q&amp;A</a>
+                <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank">Insta</a>
+                <a href="../free/index.html">Free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="free-wrapper">
+            <h2 class="free-title">비용 때문에<br>결혼식 영상을 포기하셨다면</h2>
+            <p class="free-sub">무료로 촬영하고 편집해 드립니다.<small>(두 분 모두 기초생활 생계급여 수급자이면서, 서울 예식만 신청 가능)</small></p>
+            <p class="free-lead">순전히 도움을 드리고 싶은 마음으로 진행합니다.<br>마케팅에 이용하지 않으며,<br class="free-m-br"> 후기 작성 등의 의무가 없습니다.<br>상품 구성은 단일 상품(Signature)과 동일합니다.</p>
+
+            <section class="free-rules">
+                <h2>1년에 몇 차례인 기회가 낭비되지 않고 필요한 분께 닿도록, 신청 전에 읽어 주세요.</h2>
+                <p>원래 영상을 하실 계획이었다면 <strong>신청하지 말아 주세요.</strong><br>(마음이 바뀌어 영상을 예약하기로 하셨다면 취소란에서 꼭 취소를 해 주세요)</p>
+                <p class="free-rules-note">※ 위의 사항이 지켜지도록 당첨 여부는 <strong>예식 당일 식장에서 알려 드립니다.</strong><br>(당첨 확인 후 예약해 놓은 영상 업체를 취소하는 것을 방지하기 위함도 있습니다)</p>
+            </section>
+
+            <div class="free-mode" role="tablist">
+                <button type="button" id="modeApply" class="active" role="tab" aria-selected="true">신청</button>
+                <button type="button" id="modeCancel" role="tab" aria-selected="false">신청 취소</button>
+            </div>
+
+            <form class="free-form" id="freeForm">
+                <label>예식날짜</label>
+                <input type="date" name="date" min="2024-01-01" max="2030-12-31" required>
+                <div class="only-apply">
+                    <label>예식시간</label>
+                    <input type="time" name="time" required>
+                    <label>예식장소</label>
+                    <input type="text" name="venue" placeholder="예식장명을 입력해주세요" required>
+                </div>
+                <label>연락처</label>
+                <div class="phone-group">
+                    <input type="tel" maxlength="3" value="010" required>
+                    <input type="tel" maxlength="4" required>
+                    <input type="tel" maxlength="4" required>
+                </div>
+                <label>신청자 성함</label>
+                <input type="text" name="name" placeholder="신청자 성함을 입력해주세요" required>
+                <p class="free-doc only-apply"><strong>서류</strong>: 신청 후 이메일(cosbos.wedding.film@gmail.com)로 두 분의 수급자 증명서(생계급여 표시)를 보내 주세요. 주민등록번호 뒷자리는 가려 주세요. 당첨되신 경우 편집본을 전달드릴 때 증명서 원본 스캔본을 요청드립니다. 서류가 거짓일 경우 법적 책임을 물으며 정가가 청구됩니다.</p>
+                <label class="free-agree only-apply"><input type="checkbox" name="agree" required> <span>서류가 거짓일 경우 법적 책임을 물으며 정가가 청구되는 것에 동의합니다. (필수)</span></label>
+                <button type="submit" class="submit-btn-main" id="freeSubmit">신청</button>
+            </form>
+
+            <hr class="divider-line">
+            <div class="footer-icons">
+                <a href="https://www.instagram.com/cosbos.wedding.film/" target="_blank"><img src="../insta_logo.png" alt="Instagram"></a>
+                <a href="https://pf.kakao.com/_xjAvfn/chat" target="_blank"><img src="../kakao_logo.png" alt="KakaoTalk"></a>
+                <a href="https://www.youtube.com/@cosbos.weddingfilm" target="_blank"><img src="../youtube_logo.png" alt="YouTube"></a>
+            </div>
+            <div class="company-info numeric-content">
+                <p><strong>Company. CosBoS WEDDING FILM</strong></p>
+                <p>E-mail: cosbos.wedding.film@gmail.com</p>
+            </div>
+            <p style="margin-top:40px;font-size:13px;color:#9ca3af;" class="numeric-content">Copyright © CosBoS WEDDING FILM All Rights Reserved.</p>
+        </div>
+    </main>
+
+    <script src="../scripts.js?v=20241008"></script>
+    <script>
+      // 무료 촬영 신청·취소. 일반 문의와 같은 EmailJS 템플릿으로 보내되, 메일에서 바로 구분되게 표시합니다.
+      // 일정 확인이나 자동 문자는 타지 않습니다. (당첨 여부를 알리지 않는 것이 규칙)
+      const DOC_EMAIL = 'cosbos.wedding.film@gmail.com';   // 수급자 증명서를 받는 메일
+      const FREE_LABELS = { apply: '무료촬영 신청', cancel: '무료촬영 취소' };
+      // 신청·취소는 운영 시트 '무료신청' 탭에 남깁니다(2026-12-11부터). 못 남겼을 때만 예전처럼 메일로 받습니다.
+      // contact/booking.js의 COSBOS_SCRIPT_URL과 같은 주소 (웹 앱을 새로 배포해 주소가 바뀌면 두 곳 다 바꿈)
+      const FREE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvPz0jTWDglVUPaj9neWTtvNm_pdVA02TkD7kVYhBCV6v5Z96DUZmlIJwA63XPK2Qm/exec';
+
+      async function saveToSheet(data) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(FREE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ action: 'free' }, data)),
+            signal: controller.signal
+          });
+          if (!response.ok) return false;
+          const result = await response.json();
+          return result.logged === true;
+        } catch (err) {
+          return false;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      let mode = 'apply';
+      let sending = false;
+      const form = document.getElementById('freeForm');
+      const submitBtn = document.getElementById('freeSubmit');
+      const applyBtn = document.getElementById('modeApply');
+      const cancelBtn = document.getElementById('modeCancel');
+
+      function setMode(next) {
+        mode = next;
+        const applying = mode === 'apply';
+        applyBtn.classList.toggle('active', applying);
+        cancelBtn.classList.toggle('active', !applying);
+        applyBtn.setAttribute('aria-selected', String(applying));
+        cancelBtn.setAttribute('aria-selected', String(!applying));
+        form.querySelectorAll('.only-apply').forEach(el => el.classList.toggle('hidden', !applying));
+        form.time.required = applying;
+        form.venue.required = applying;
+        form.agree.required = applying;
+        submitBtn.textContent = applying ? '신청' : '신청 취소';
+      }
+      applyBtn.addEventListener('click', () => setMode('apply'));
+      cancelBtn.addEventListener('click', () => setMode('cancel'));
+
+      function showDone(applying, info) {
+        // 메일 앱이 열리면 제목에 성함·예식날짜가 들어가 있어 어떤 신청의 서류인지 바로 압니다.
+        const mailto = `mailto:${DOC_EMAIL}?subject=${encodeURIComponent(`[무료촬영 서류] ${info.name} / ${info.date}`)}`;
+        const body = applying
+          ? `<p style="font-size:16px;margin-bottom:16px;">[신청 접수] 감사합니다.</p>
+             <p style="font-size:13px;color:#4b5563;line-height:1.8;margin-bottom:20px;">
+               이메일(cosbos.wedding.film@gmail.com)로<br>두 분의 수급자 증명서(생계급여 표시)를 보내 주시면 신청이 완료됩니다.<br>
+               주민등록번호 뒷자리는 가려 주세요.
+             </p>
+             <p style="font-size:13px;color:#4b5563;line-height:1.8;margin-bottom:20px;padding-top:16px;border-top:1px solid #eee;">
+               공지드린 대로 당첨 여부는 예식 당일에 알 수 있습니다.<br>
+               예식 1시간 30분 전까지 제가 식장에 와 있으면 당첨, 오지 않으면 미당첨입니다.<br>
+               미당첨은 따로 연락드리지 않는 점 양해 부탁드립니다.
+             </p>
+             <a href="${mailto}" style="display:block;background:#6b5444;color:#fff;border-radius:2px;padding:12px 24px;text-decoration:none;width:100%;box-sizing:border-box;font-size:14px;">이메일로 서류 보내기</a>`
+          : `<p style="font-size:16px;margin-bottom:16px;">[취소 접수] 알려 주셔서 감사합니다.</p>
+             <p style="font-size:13px;color:#4b5563;line-height:1.8;">다른 분께 기회가 돌아갑니다.</p>`;
+        Swal.fire({
+          html: `<div style="position:relative;text-align:center;">
+                   <button id="swalCloseX" style="position:absolute;top:-15px;right:-5px;background:none;border:none;font-size:24px;color:#9ca3af;cursor:pointer;padding:4px;outline:none;">&times;</button>
+                   ${body}
+                 </div>`,
+          showConfirmButton: false,
+          width: 420,
+          customClass: { popup: 'swal-popup' },
+          didOpen: () => document.getElementById('swalCloseX').addEventListener('click', () => Swal.close())
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (sending) return;
+        const applying = mode === 'apply';
+        const label = FREE_LABELS[mode];
+        const phoneInputs = form.querySelectorAll('.phone-group input');
+        const phone = `${phoneInputs[0].value}-${phoneInputs[1].value}-${phoneInputs[2].value}`;
+        const params = {
+          subject_tag: `[${label}]`,
+          date: form.date.value,
+          time: applying ? form.time.value : '-',
+          venue: applying ? form.venue.value : '-',
+          contact: phone,
+          name: `${form.name.value} (${label})`,
+          price: applying ? `${label} / 정가 청구 조건 동의함` : label
+        };
+        sending = true;
+        submitBtn.disabled = true;
+        saveToSheet({
+          kind: applying ? 'apply' : 'cancel',
+          date: form.date.value,
+          time: applying ? form.time.value : '',
+          venue: applying ? form.venue.value : '',
+          contact: phone,
+          name: form.name.value,
+          agree: applying ? form.agree.checked : false
+        })
+          .then(logged => (logged ? null : emailjs.send('cosbos250720', 'template_cxupggi', params)))
+          .then(() => {
+            showDone(applying, { name: form.name.value, date: form.date.value });
+            form.reset();
+            setMode(mode);
+          })
+          .catch(err => { console.error(err); alert('전송 오류가 발생했습니다. 다시 시도해주세요.'); })
+          .finally(() => { sending = false; submitBtn.disabled = false; });
+      });
+    </script>
+</body>
+</html>
